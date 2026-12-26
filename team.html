@@ -46,7 +46,42 @@
       padding: 3px 8px;
       border-radius: 6px;
     }
-    /* 進捗バー（プログレスバー）のデザイン */
+    /* JavaScriptアイデアガチャの枠 */
+    .gacha-box {
+      background-color: #ebf8ff;
+      border: 2px dashed #3182ce;
+      border-radius: 10px;
+      padding: 16px;
+      text-align: center;
+      margin-top: 10px;
+    }
+    .gacha-result {
+      font-size: 18px;
+      font-weight: bold;
+      color: #1a365d;
+      min-height: 28px;
+      margin: 12px 0;
+    }
+    .gacha-btn {
+      background-color: #dd6b20;
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      font-size: 16px;
+      font-weight: bold;
+      border-radius: 10px;
+      cursor: pointer;
+      box-shadow: 0 4px 0 #9c4221;
+      transition: transform 0.1s ease;
+    }
+    .gacha-btn:hover {
+      background-color: #ed8936;
+    }
+    .gacha-btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #9c4221;
+    }
+    /* 進捗バー */
     .progress-label {
       display: flex;
       justify-content: space-between;
@@ -65,9 +100,7 @@
     .progress-fill {
       height: 100%;
       border-radius: 999px;
-      transition: width 0.5s ease;
     }
-    /* フワッと動くボタンのデザイン */
     .back-btn {
       display: inline-block;
       margin-top: 22px;
@@ -78,16 +111,6 @@
       border-radius: 10px;
       font-weight: bold;
       box-shadow: 0 4px 0 #1a365d;
-      transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
-    }
-    .back-btn:hover {
-      background-color: #3182ce;
-      transform: translateY(-3px);
-      box-shadow: 0 7px 0 #1a365d;
-    }
-    .back-btn:active {
-      transform: translateY(2px);
-      box-shadow: 0 2px 0 #1a365d;
     }
   </style>
 </head>
@@ -99,8 +122,16 @@
   </header>
 
   <div class="card">
-    <h2>📊 チーム開発進捗（しんちょく）</h2>
+    <h2>🎲 発明＆物語アイデアガチャ <span class="badge">JavaScript稼働中！</span></h2>
+    <p>ボタンを押すと、次に作るプロジェクトのテーマをランダムで決めてくれます！</p>
+    <div class="gacha-box">
+      <div id="result" class="gacha-result">👇 ボタンを押してアイデアを出そう！</div>
+      <button class="gacha-btn" onclick="drawIdea()">⚡ アイデアガチャを回す！</button>
+    </div>
+  </div>
 
+  <div class="card">
+    <h2>📊 チーム開発進捗（しんちょく）</h2>
     <div class="progress-label">
       <span>🌐 チーム公式サイト公開</span>
       <span>100% 完了！</span>
@@ -116,20 +147,6 @@
     <div class="progress-bg">
       <div class="progress-fill" style="width: 40%; background-color: #3182ce;"></div>
     </div>
-
-    <div class="progress-label">
-      <span>💡 未来の便利アイテム＆物語制作</span>
-      <span>10% 企画スタート</span>
-    </div>
-    <div class="progress-bg">
-      <div class="progress-fill" style="width: 10%; background-color: #dd6b20;"></div>
-    </div>
-  </div>
-
-  <div class="card">
-    <h2>💡 進行中のプロジェクト <span class="badge">会議で決定！</span></h2>
-    <p><strong>プロジェクト01：</strong> 未来の便利アイテム開発（準備中…）</p>
-    <p><strong>プロジェクト02：</strong> オリジナル物語＆キャラクター制作（準備中…）</p>
   </div>
 
   <div class="card">
@@ -142,6 +159,22 @@
   </div>
 
   <a href="index.html" class="back-btn">← トップページ（秘密基地）に戻る</a>
+
+  <script>
+    function drawIdea() {
+      const ideas = [
+        "🤖 宿題応援！しゃべるデスクマスコットロボット",
+        "🍪 秘密基地専用！自動おやつお届けマシン",
+        "📖 主人公が発明家で世界を救う冒険ファンタジー物語",
+        "🎮 みんなの考えたキャラが戦うオリジナルミニゲーム",
+        "🚀 宇宙の秘密を解き明かす！未来の宇宙船インテリア",
+        "🍳 AIが冷蔵庫の中身から考えた特製シェフメニュー",
+        "🔔 近づくと秘密の合言葉で開く！ドアロック装置"
+      ];
+      const randomIndex = Math.floor(Math.random() * ideas.length);
+      document.getElementById("result").textContent = ideas[randomIndex];
+    }
+  </script>
 
 </body>
 </html>
